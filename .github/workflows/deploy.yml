@@ -1,0 +1,41 @@
+name: Deploy to S3
+
+on:
+  push:
+    branches:
+      - main  # main 브랜치에 push될 때마다 실행
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. 코드 체크아웃
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # 2. Node.js 환경 세팅
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20' # 프로젝트 Node 버전 선택
+
+      # 3. 의존성 설치 및 빌드
+      - name: Install dependencies and Build
+        run: |
+          npm install
+          npm run build
+
+      # 4. AWS 자격 증명 설정
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: us-east-1 # 본인의 S3 리전 (서울은 ap-northeast-2)
+
+      # 5. S3로 빌드 파일 업로드
+      - name: Deploy to S3
+        run: |
+          aws s3 sync ./dist s3://todolist-sooh-prod --delete
