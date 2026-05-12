@@ -99,7 +99,6 @@ React + TypeScript + Vite로 만든 **기능이 풍부하고 예쁜 투두리스
 - ✨ **부드러운 애니메이션** — 항목 추가/삭제/완료 시 자연스러운 전환 효과
 - 📱 **모바일 최적화** — 작은 화면에서도 사용성을 잃지 않는 반응형 레이아웃
 
-
-### 11. 영상 링크
-- [AWS Amplify 서비스 활용](https://studio.youtube.com/video/fyf3Sn1q3u8/edit)
-- [Github Actions 활용 CI/CD 구축 시연](https://studio.youtube.com/video/Ev1u1D5Sxwc/edit)
+## 영상 링크
+- [AWS Amplify 서비스 활용](https://www.youtube.com/watch?v=fyf3Sn1q3u8)
+- [Github Actions 활용 CI/CD 구축 시연](https://www.youtube.com/watch?v=Ev1u1D5Sxwc)
